@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title th:text="${listing.title}">PG</title></head>
+<body>
+  <h2 th:text="${listing.title}">Listing</h2>
+  <div th:text="${listing.description}"></div>
+  <div>
+    <h4>Photos</h4>
+    <div th:each="p : ${photos}">
+      <img th:src="${p.filePath}" style="max-width:200px; margin:6px;" />
+    </div>
+  </div>
+  <div>
+    <p><strong>Rent:</strong> <span th:text="${listing.rent}"></span></p>
+    <p><strong>Address:</strong> <span th:text="${listing.address}"></span></p>
+  </div>
+
+  <!-- Chat fragment placeholder -->
+  <div th:replace="fragments/chat :: chatWidget(sessionId=${sessionId}, user=${session})"></div>
+</body>
+</html>
